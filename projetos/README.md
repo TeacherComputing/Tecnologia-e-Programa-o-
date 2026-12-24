@@ -1,8 +1,9 @@
 # Pequenos projetos de programação
 
-Projetos curtos e comentados em **Python** e **C++**, pensados para aulas
-de programação com alunos do ensino médio. Cada arquivo traz, no início,
-os conceitos trabalhados e desafios para os alunos continuarem.
+Projetos curtos e comentados em **Python**, **JavaScript** e **C++**,
+pensados para aulas de programação com alunos do ensino médio. Cada
+arquivo traz, no início, os conceitos trabalhados e desafios para os
+alunos continuarem.
 
 ## Python 🐍
 
@@ -10,6 +11,9 @@ os conceitos trabalhados e desafios para os alunos continuarem.
 | --- | --- | --- |
 | [calculadora-de-medias.py](../projetos-python/calculadora-de-medias.py) | Calcula a média dos 4 bimestres e mostra a situação do aluno | `input`, listas, `if/elif/else`, f-strings |
 | [gerador-de-senhas.py](../projetos-python/gerador-de-senhas.py) | Gera senhas seguras com letras, números e símbolos | módulos `secrets` e `string`, funções |
+| [conversor-de-temperaturas.py](../projetos-python/conversor-de-temperaturas.py) | Converte entre Celsius, Fahrenheit e Kelvin | funções, menu com `while`, fórmulas |
+| [quiz-de-informatica.py](../projetos-python/quiz-de-informatica.py) | Perguntas de múltipla escolha com pontuação final | listas de dicionários, `enumerate`, contadores |
+| [contador-de-vogais-e-palavras.py](../projetos-python/contador-de-vogais-e-palavras.py) | Analisa um texto: palavras, vogais e consoantes | strings, laço `for`, `split()` |
 
 Para executar um projeto em Python:
 
@@ -17,12 +21,26 @@ Para executar um projeto em Python:
 python3 calculadora-de-medias.py
 ```
 
+## JavaScript 🌐
+
+Projetos em páginas HTML: é só abrir o arquivo no navegador,
+sem instalar nada.
+
+| Projeto | O que faz | Conceitos |
+| --- | --- | --- |
+| [calculadora-de-imc.html](../projetos-javascript/calculadora-de-imc.html) | Calcula o IMC a partir de peso e altura | campos da página, `Number()`, decisões |
+| [relogio-digital.html](../projetos-javascript/relogio-digital.html) | Relógio que atualiza a cada segundo, com saudação | `Date`, `setInterval`, `padStart` |
+| [pedra-papel-tesoura.html](../projetos-javascript/pedra-papel-tesoura.html) | Jogo contra o computador, com placar | `Math.random()`, cliques, lógica de vitória |
+
 ## C++ ⚙️
 
 | Projeto | O que faz | Conceitos |
 | --- | --- | --- |
 | [tabuada.cpp](../projetos-cpp/tabuada.cpp) | Mostra a tabuada de um número e faz um mini-desafio | `cin/cout`, laço `for`, `if/else` |
 | [jogo-da-adivinhacao.cpp](../projetos-cpp/jogo-da-adivinhacao.cpp) | Jogo de adivinhar um número de 1 a 100 | `<random>`, laço `while`, decisões |
+| [cadastro-de-alunos.cpp](../projetos-cpp/cadastro-de-alunos.cpp) | Cadastra alunos, média da turma e maior nota | `struct`, `vector`, laços |
+| [calculadora-simples.cpp](../projetos-cpp/calculadora-simples.cpp) | Quatro operações básicas com menu | funções, `switch`, divisão por zero |
+| [verificador-de-numero-primo.cpp](../projetos-cpp/verificador-de-numero-primo.cpp) | Testa se um número é primo e lista os primos até 100 | função `bool`, operador `%`, laços aninhados |
 
 Para compilar e executar um projeto em C++:
 

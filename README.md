@@ -53,18 +53,31 @@ Um cuidado básico de quem trabalha com evidência: **não altere o original**. 
 
 ## Pequenos projetos para aulas 💻
 
-Projetos curtos e comentados em Python e C++, pensados para alunos do
-ensino médio. Veja o índice completo em [projetos](projetos/README.md).
+Projetos curtos e comentados em Python, JavaScript e C++, pensados
+para alunos do ensino médio. Veja o índice completo em
+[projetos](projetos/README.md).
 
 **Python 🐍**
 
 - [Calculadora de médias](projetos-python/calculadora-de-medias.py) — média dos 4 bimestres e situação do aluno
 - [Gerador de senhas seguras](projetos-python/gerador-de-senhas.py) — senhas fortes com o módulo `secrets`
+- [Conversor de temperaturas](projetos-python/conversor-de-temperaturas.py) — Celsius, Fahrenheit e Kelvin
+- [Quiz de informática](projetos-python/quiz-de-informatica.py) — perguntas e respostas com pontuação
+- [Contador de vogais e palavras](projetos-python/contador-de-vogais-e-palavras.py) — análise de texto
+
+**JavaScript 🌐** (abre no navegador, sem instalar nada)
+
+- [Calculadora de IMC](projetos-javascript/calculadora-de-imc.html) — peso, altura e classificação
+- [Relógio digital](projetos-javascript/relogio-digital.html) — hora atual a cada segundo
+- [Pedra, papel e tesoura](projetos-javascript/pedra-papel-tesoura.html) — jogo com placar
 
 **C++ ⚙️**
 
 - [Tabuada interativa](projetos-cpp/tabuada.cpp) — tabuada com mini-desafio
 - [Jogo da adivinhação](projetos-cpp/jogo-da-adivinhacao.cpp) — adivinhe o número de 1 a 100
+- [Cadastro de alunos](projetos-cpp/cadastro-de-alunos.cpp) — média da turma e maior nota
+- [Calculadora simples](projetos-cpp/calculadora-simples.cpp) — quatro operações com menu
+- [Verificador de número primo](projetos-cpp/verificador-de-numero-primo.cpp) — primos até 100
 
 Cada arquivo traz os conceitos trabalhados e desafios para os alunos
 continuarem.

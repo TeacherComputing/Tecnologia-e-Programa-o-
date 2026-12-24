@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relógio Digital</title>
+<!--
+  Relógio digital
+  ===============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - obter a hora atual com new Date()
+  - formatar números com dois dígitos (padStart)
+  - repetir uma função a cada segundo com setInterval()
+  - atualizar o texto da página
+
+  Desafios para os alunos:
+  1. Mostrar também a data completa (dia, mês e ano).
+  2. Mudar a cor de fundo conforme o período do dia.
+  3. Criar um cronômetro com botões de iniciar, pausar e zerar.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; }
+  #relogio { font-size: 4em; font-weight: bold; letter-spacing: 2px; }
+  #saudacao { font-size: 1.2em; color: #555; }
+</style>
+</head>
+<body>
+  <h1>Relógio Digital</h1>
+  <div id="relogio">--:--:--</div>
+  <p id="saudacao"></p>
+
+<script>
+function doisDigitos(numero) {
+  return String(numero).padStart(2, "0");
+}
+
+function saudacao(hora) {
+  if (hora < 12) return "Bom dia! ☀️";
+  if (hora < 18) return "Boa tarde! 🌤️";
+  return "Boa noite! 🌙";
+}
+
+function atualizar() {
+  const agora = new Date();
+  const hora = doisDigitos(agora.getHours());
+  const minuto = doisDigitos(agora.getMinutes());
+  const segundo = doisDigitos(agora.getSeconds());
+
+  document.getElementById("relogio").textContent =
+    hora + ":" + minuto + ":" + segundo;
+  document.getElementById("saudacao").textContent = saudacao(agora.getHours());
+}
+
+atualizar();                 // mostra a hora assim que a página abre
+setInterval(atualizar, 1000); // e atualiza a cada 1 segundo
+</script>
+</body>
+</html>

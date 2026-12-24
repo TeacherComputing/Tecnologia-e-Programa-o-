@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pedra, Papel e Tesoura</title>
+<!--
+  Jogo pedra, papel e tesoura
+  ===========================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - sortear um item de uma lista com Math.random()
+  - responder a cliques com onclick
+  - lógica de vitória com if / else
+  - placar guardado em variáveis
+
+  Desafios para os alunos:
+  1. Declarar o vencedor de uma melhor de 5.
+  2. Adicionar as opções lagarto e Spock.
+  3. Guardar o placar mesmo fechando a página (localStorage).
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  button { font-size: 1.1em; padding: 12px 20px; margin: 6px; cursor: pointer; }
+  #resultado { font-size: 1.2em; font-weight: bold; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Pedra, Papel e Tesoura</h1>
+  <p>Escolha sua jogada:</p>
+
+  <button onclick="jogar('pedra')">🪨 Pedra</button>
+  <button onclick="jogar('papel')">📄 Papel</button>
+  <button onclick="jogar('tesoura')">✂️ Tesoura</button>
+
+  <p id="resultado"></p>
+  <p id="placar">Você 0 x 0 Computador</p>
+
+<script>
+const opcoes = ["pedra", "papel", "tesoura"];
+let pontosJogador = 0;
+let pontosComputador = 0;
+
+// Quem vence quem: a chave vence o valor
+const vence = { pedra: "tesoura", papel: "pedra", tesoura: "papel" };
+
+function jogar(escolhaJogador) {
+  const escolhaComputador =
+    opcoes[Math.floor(Math.random() * opcoes.length)];
+
+  let mensagem;
+  if (escolhaJogador === escolhaComputador) {
+    mensagem = "Empate! Os dois escolheram " + escolhaJogador + ".";
+  } else if (vence[escolhaJogador] === escolhaComputador) {
+    pontosJogador++;
+    mensagem = "Você venceu! " + escolhaJogador +
+               " vence " + escolhaComputador + ". 🎉";
+  } else {
+    pontosComputador++;
+    mensagem = "O computador venceu: " + escolhaComputador +
+               " vence " + escolhaJogador + ".";
+  }
+
+  document.getElementById("resultado").textContent = mensagem;
+  document.getElementById("placar").textContent =
+    "Você " + pontosJogador + " x " + pontosComputador + " Computador";
+}
+</script>
+</body>
+</html>

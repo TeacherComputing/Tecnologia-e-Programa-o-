@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de IMC</title>
+<!--
+  Calculadora de IMC
+  ==================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - ler valores de campos da página (input)
+  - converter texto em número com Number()
+  - função que calcula e classifica o resultado
+  - mostrar o resultado na página (textContent)
+
+  Desafios para os alunos:
+  1. Mostrar uma cor diferente para cada classificação.
+  2. Avisar se o usuário digitar peso ou altura inválidos.
+  3. Calcular também quanto a pessoa precisaria ganhar ou perder
+     para ficar na faixa considerada saudável.
+-->
+<style>
+  body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+  label { display: block; margin-top: 16px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+  button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+  #resultado { margin-top: 20px; font-size: 1.1em; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Calculadora de IMC</h1>
+  <p>O IMC (Índice de Massa Corporal) relaciona peso e altura.</p>
+
+  <label>Peso (kg)
+    <input id="peso" type="number" step="0.1" placeholder="Ex.: 70">
+  </label>
+  <label>Altura (m)
+    <input id="altura" type="number" step="0.01" placeholder="Ex.: 1.75">
+  </label>
+
+  <button onclick="calcular()">Calcular</button>
+  <p id="resultado"></p>
+
+<script>
+function classificar(imc) {
+  if (imc < 18.5) return "abaixo do peso";
+  if (imc < 25) return "peso normal";
+  if (imc < 30) return "sobrepeso";
+  return "obesidade";
+}
+
+function calcular() {
+  const peso = Number(document.getElementById("peso").value);
+  const altura = Number(document.getElementById("altura").value);
+  const resultado = document.getElementById("resultado");
+
+  if (!peso || !altura) {
+    resultado.textContent = "Preencha peso e altura para calcular.";
+    return;
+  }
+
+  const imc = peso / (altura * altura);
+  resultado.textContent =
+    "Seu IMC é " + imc.toFixed(1) + " (" + classificar(imc) + ").";
+}
+</script>
+</body>
+</html>
