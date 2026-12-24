@@ -51,9 +51,27 @@ Um cuidado básico de quem trabalha com evidência: **não altere o original**. 
 
 ---
 
+## Pequenos projetos para aulas 💻
+
+Projetos curtos e comentados em Python e C++, pensados para alunos do
+ensino médio. Veja o índice completo em [projetos](projetos/README.md).
+
+**Python 🐍**
+
+- [Calculadora de médias](projetos-python/calculadora-de-medias.py) — média dos 4 bimestres e situação do aluno
+- [Gerador de senhas seguras](projetos-python/gerador-de-senhas.py) — senhas fortes com o módulo `secrets`
+
+**C++ ⚙️**
+
+- [Tabuada interativa](projetos-cpp/tabuada.cpp) — tabuada com mini-desafio
+- [Jogo da adivinhação](projetos-cpp/jogo-da-adivinhacao.cpp) — adivinhe o número de 1 a 100
+
+Cada arquivo traz os conceitos trabalhados e desafios para os alunos
+continuarem.
+
 ## Em breve
 
-- Dicas de Python para iniciantes
+- Mais projetos de Python e C++ para sala de aula
 - Boas práticas de segurança para desenvolvedores
 - Curiosidades de computação forense
 
