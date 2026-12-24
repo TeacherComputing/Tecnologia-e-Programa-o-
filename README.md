@@ -1,2 +1,60 @@
-# Tecnologia-e-Programa-o-
-Conteúdos sobre T.I 
+# Tecnologia da Informação e Programação
+
+Conteúdo prático sobre tecnologia da informação, programação de computadores e segurança digital — direto ao ponto, para quem quer aprender e se proteger.
+
+Por **Marcos Melo** · Programador, com pós-graduação em Computação Forense  
+Instagram: [@teachercomputing](https://www.instagram.com/teachercomputing)
+
+---
+
+## 1. Nunca salve senha direto no código
+
+Senha, token ou chave de API escritos no código vão parar no histórico do Git — e apagar depois não apaga do histórico.
+
+❌ Errado:
+
+```python
+senha_banco = "minha-senha"
+token_api = "meu-token"
+```
+
+✅ Certo: leia de variáveis de ambiente.
+
+```python
+import os
+
+senha_banco = os.environ["SENHA_BANCO"]
+token_api = os.environ["TOKEN_API"]
+```
+
+E mantenha o arquivo `.env` fora do repositório, listado no `.gitignore`. No repositório, deixe só um `.env.example` sem valores reais.
+
+## 2. Três sinais de que um PC pode ter sido invadido
+
+1. **Mouse se mexendo sozinho** ou programas abrindo sem você ter aberto.
+2. **Antivírus desativado sozinho** ou lentidão fora do normal, do nada.
+3. **E-mails ou senhas alterados** que você não trocou.
+
+Esses sinais não provam uma invasão, mas são motivo suficiente para verificar a segurança do computador e ativar a verificação em duas etapas nas contas importantes.
+
+## 3. Verificação em duas etapas: ative hoje
+
+Senha vazada é a porta de entrada mais comum. Com a verificação em duas etapas ativada, mesmo quem descobre sua senha ainda precisa do segundo fator para entrar.
+
+Priorize: e-mail principal, contas bancárias, redes sociais e o próprio GitHub.
+
+## 4. Computação forense em uma frase
+
+É a área que coleta, preserva e analisa evidências digitais — arquivos, registros e rastros em sistemas — de forma que possam ser usadas para esclarecer o que aconteceu, inclusive em investigações.
+
+Um cuidado básico de quem trabalha com evidência: **não altere o original**. Trabalhe sempre sobre uma cópia e registre cada passo.
+
+---
+
+## Em breve
+
+- Dicas de Python para iniciantes
+- Boas práticas de segurança para desenvolvedores
+- Curiosidades de computação forense
+
+Sugestões de tema são bem-vindas nas *issues* deste repositório.
