@@ -64,6 +64,7 @@ para alunos do ensino médio. Veja o índice completo em
 - [Conversor de temperaturas](projetos-python/conversor-de-temperaturas.py) — Celsius, Fahrenheit e Kelvin
 - [Quiz de informática](projetos-python/quiz-de-informatica.py) — perguntas e respostas com pontuação
 - [Contador de vogais e palavras](projetos-python/contador-de-vogais-e-palavras.py) — análise de texto
+- [Conversor de moedas](projetos-python/conversor-de-moedas.py) — real, dólar e euro com a cotação do dia (sugestão de um estudante!)
 
 **JavaScript 🌐** (abre no navegador, sem instalar nada)
 

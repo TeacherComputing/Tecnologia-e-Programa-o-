@@ -14,6 +14,7 @@ alunos continuarem.
 | [conversor-de-temperaturas.py](../projetos-python/conversor-de-temperaturas.py) | Converte entre Celsius, Fahrenheit e Kelvin | funções, menu com `while`, fórmulas |
 | [quiz-de-informatica.py](../projetos-python/quiz-de-informatica.py) | Perguntas de múltipla escolha com pontuação final | listas de dicionários, `enumerate`, contadores |
 | [contador-de-vogais-e-palavras.py](../projetos-python/contador-de-vogais-e-palavras.py) | Analisa um texto: palavras, vogais e consoantes | strings, laço `for`, `split()` |
+| [conversor-de-moedas.py](../projetos-python/conversor-de-moedas.py) | Converte entre real, dólar e euro com a cotação do dia | funções, menu com `while`, formatação de valores |
 
 Para executar um projeto em Python:
 
