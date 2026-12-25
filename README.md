@@ -71,6 +71,9 @@ para alunos do ensino médio. Veja o índice completo em
 - [Calculadora de IMC](projetos-javascript/calculadora-de-imc.html) — peso, altura e classificação
 - [Relógio digital](projetos-javascript/relogio-digital.html) — hora atual a cada segundo
 - [Pedra, papel e tesoura](projetos-javascript/pedra-papel-tesoura.html) — jogo com placar
+- [Calculadora simples](projetos-javascript/calculadora-simples.html) — botões e visor
+- [Gerador de senhas](projetos-javascript/gerador-de-senhas.html) — senha aleatória com botão de copiar
+- [Lista de tarefas](projetos-javascript/lista-de-tarefas.html) — adicionar, concluir e apagar
 
 **C++ ⚙️**
 

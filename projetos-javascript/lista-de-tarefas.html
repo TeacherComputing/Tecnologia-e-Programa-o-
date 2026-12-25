@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Tarefas</title>
+<!--
+  Lista de tarefas
+  ================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - guardar itens numa lista (array)
+  - criar elementos na página com createElement
+  - marcar como feito riscando o texto
+  - remover um item da lista
+
+  Desafios para os alunos:
+  1. Salvar as tarefas no navegador (localStorage) para não sumirem
+     ao fechar a página.
+  2. Mostrar quantas tarefas faltam concluir.
+  3. Adicionar um botão para apagar todas as tarefas concluídas.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input { font-size: 1.1em; padding: 10px; width: 260px; }
+  button { font-size: 1.1em; padding: 10px 16px; margin: 4px; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { font-size: 1.15em; margin: 8px 0; }
+  .feita { text-decoration: line-through; color: #888; }
+</style>
+</head>
+<body>
+  <h1>Lista de Tarefas</h1>
+
+  <input id="novaTarefa" type="text" placeholder="Digite uma tarefa...">
+  <button onclick="adicionar()">Adicionar</button>
+
+  <ul id="lista"></ul>
+
+<script>
+function adicionar() {
+  const campo = document.getElementById("novaTarefa");
+  const texto = campo.value.trim();
+  if (texto === "") return;  // não adiciona tarefa vazia
+
+  // Cria o item da lista com o texto da tarefa
+  const item = document.createElement("li");
+  const rotulo = document.createElement("span");
+  rotulo.textContent = texto;
+  item.appendChild(rotulo);
+
+  // Botão para marcar como feita (risca o texto)
+  const botaoFeita = document.createElement("button");
+  botaoFeita.textContent = "✔";
+  botaoFeita.onclick = function () {
+    rotulo.classList.toggle("feita");
+  };
+  item.appendChild(botaoFeita);
+
+  // Botão para apagar a tarefa
+  const botaoApagar = document.createElement("button");
+  botaoApagar.textContent = "🗑";
+  botaoApagar.onclick = function () {
+    item.remove();
+  };
+  item.appendChild(botaoApagar);
+
+  document.getElementById("lista").appendChild(item);
+  campo.value = "";
+  campo.focus();
+}
+
+// Adicionar também apertando Enter no campo
+document.getElementById("novaTarefa").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") adicionar();
+});
+</script>
+</body>
+</html>

@@ -32,6 +32,9 @@ sem instalar nada.
 | [calculadora-de-imc.html](../projetos-javascript/calculadora-de-imc.html) | Calcula o IMC a partir de peso e altura | campos da página, `Number()`, decisões |
 | [relogio-digital.html](../projetos-javascript/relogio-digital.html) | Relógio que atualiza a cada segundo, com saudação | `Date`, `setInterval`, `padStart` |
 | [pedra-papel-tesoura.html](../projetos-javascript/pedra-papel-tesoura.html) | Jogo contra o computador, com placar | `Math.random()`, cliques, lógica de vitória |
+| [calculadora-simples.html](../projetos-javascript/calculadora-simples.html) | Calculadora com botões e visor | cliques, variáveis, decisões |
+| [gerador-de-senhas.html](../projetos-javascript/gerador-de-senhas.html) | Gera senha aleatória do tamanho escolhido | `Math.random()`, laço `for`, copiar texto |
+| [lista-de-tarefas.html](../projetos-javascript/lista-de-tarefas.html) | Adicionar, concluir e apagar tarefas na página | listas, `createElement`, eventos |
 
 ## C++ ⚙️
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Simples</title>
+<!--
+  Calculadora simples
+  ===================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - responder a cliques com onclick
+  - guardar o número atual e a operação em variáveis
+  - fazer a conta com if / else
+  - atualizar a tela com textContent
+
+  Desafios para os alunos:
+  1. Adicionar o botão de porcentagem (%).
+  2. Permitir usar o teclado para digitar os números.
+  3. Mostrar a conta inteira no visor, como "12 + 8 = 20".
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  #visor {
+    font-size: 2em; font-weight: bold; border: 2px solid #333;
+    width: 260px; margin: 0 auto 12px; padding: 10px;
+    text-align: right; min-height: 1.2em;
+  }
+  button { font-size: 1.2em; width: 64px; padding: 14px 0; margin: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Calculadora Simples</h1>
+
+  <div id="visor">0</div>
+
+  <div>
+    <button onclick="digitar('7')">7</button>
+    <button onclick="digitar('8')">8</button>
+    <button onclick="digitar('9')">9</button>
+    <button onclick="operacao('/')">÷</button>
+  </div>
+  <div>
+    <button onclick="digitar('4')">4</button>
+    <button onclick="digitar('5')">5</button>
+    <button onclick="digitar('6')">6</button>
+    <button onclick="operacao('*')">×</button>
+  </div>
+  <div>
+    <button onclick="digitar('1')">1</button>
+    <button onclick="digitar('2')">2</button>
+    <button onclick="digitar('3')">3</button>
+    <button onclick="operacao('-')">−</button>
+  </div>
+  <div>
+    <button onclick="limpar()">C</button>
+    <button onclick="digitar('0')">0</button>
+    <button onclick="igual()">=</button>
+    <button onclick="operacao('+')">+</button>
+  </div>
+
+<script>
+let atual = "0";        // número que está no visor
+let anterior = null;    // primeiro número da conta
+let operador = null;    // +, -, * ou /
+let novoNumero = true;  // próximo dígito começa um número novo?
+
+function mostrar() {
+  document.getElementById("visor").textContent = atual;
+}
+
+function digitar(digito) {
+  if (novoNumero) {
+    atual = digito;
+    novoNumero = false;
+  } else {
+    atual = atual + digito;
+  }
+  mostrar();
+}
+
+function operacao(op) {
+  anterior = parseFloat(atual);
+  operador = op;
+  novoNumero = true;
+}
+
+function igual() {
+  if (anterior === null || operador === null) return;
+  const b = parseFloat(atual);
+  let resultado;
+  if (operador === "+") resultado = anterior + b;
+  else if (operador === "-") resultado = anterior - b;
+  else if (operador === "*") resultado = anterior * b;
+  else if (operador === "/") resultado = b === 0 ? "Erro" : anterior / b;
+  atual = String(resultado);
+  anterior = null;
+  operador = null;
+  novoNumero = true;
+  mostrar();
+}
+
+function limpar() {
+  atual = "0";
+  anterior = null;
+  operador = null;
+  novoNumero = true;
+  mostrar();
+}
+</script>
+</body>
+</html>

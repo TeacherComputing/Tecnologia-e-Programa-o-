@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Senhas</title>
+<!--
+  Gerador de senhas
+  =================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - sortear caracteres com Math.random()
+  - montar um texto com laço for
+  - ler o valor de um campo com value
+  - copiar para a área de transferência
+
+  Desafios para os alunos:
+  1. Deixar o usuário escolher se quer símbolos ou só letras e números.
+  2. Mostrar se a senha é fraca, média ou forte pelo tamanho.
+  3. Gerar 5 senhas de uma vez para o usuário escolher.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input { font-size: 1.1em; width: 70px; padding: 8px; text-align: center; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 6px; cursor: pointer; }
+  #senha { font-size: 1.4em; font-weight: bold; letter-spacing: 1px; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Gerador de Senhas</h1>
+  <p>Quantos caracteres a senha deve ter?</p>
+
+  <input id="tamanho" type="number" value="12" min="4" max="64">
+  <br>
+  <button onclick="gerar()">Gerar senha</button>
+  <button onclick="copiar()">Copiar</button>
+
+  <p id="senha"></p>
+  <p id="aviso"></p>
+
+<script>
+// Letras, números e símbolos que podem entrar na senha
+const caracteres =
+  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*";
+
+function gerar() {
+  const tamanho = parseInt(document.getElementById("tamanho").value) || 12;
+  let senha = "";
+  for (let i = 0; i < tamanho; i++) {
+    const sorteio = Math.floor(Math.random() * caracteres.length);
+    senha = senha + caracteres[sorteio];
+  }
+  document.getElementById("senha").textContent = senha;
+  document.getElementById("aviso").textContent = "";
+}
+
+function copiar() {
+  const senha = document.getElementById("senha").textContent;
+  if (!senha) return;
+  navigator.clipboard.writeText(senha);
+  document.getElementById("aviso").textContent = "Senha copiada! ✅";
+}
+</script>
+</body>
+</html>
