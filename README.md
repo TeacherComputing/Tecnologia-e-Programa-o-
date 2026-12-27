@@ -66,6 +66,9 @@ para alunos do ensino médio. Veja o índice completo em
 - [Contador de vogais e palavras](projetos-python/contador-de-vogais-e-palavras.py) — análise de texto
 - [Conversor de moedas](projetos-python/conversor-de-moedas.py) — real, dólar e euro com a cotação do dia (sugestão de um estudante!)
 - [Organizador de tarefas](projetos-python/organizador-de-tarefas.py) — tarefas salvas em arquivo de texto (sugestão de um estudante!)
+- [Jogo da forca](projetos-python/jogo-da-forca.py) — adivinhar a palavra letra por letra
+- [Caixa eletrônico](projetos-python/caixa-eletronico.py) — saldo, depósito e saque
+- [Sorteador de alunos](projetos-python/sorteador-de-alunos.py) — sorteio sem repetir
 
 **JavaScript 🌐** (abre no navegador, sem instalar nada)
 
@@ -75,6 +78,9 @@ para alunos do ensino médio. Veja o índice completo em
 - [Calculadora simples](projetos-javascript/calculadora-simples.html) — botões e visor
 - [Gerador de senhas](projetos-javascript/gerador-de-senhas.html) — senha aleatória com botão de copiar
 - [Lista de tarefas](projetos-javascript/lista-de-tarefas.html) — adicionar, concluir e apagar
+- [Cronômetro](projetos-javascript/cronometro.html) — iniciar, pausar e zerar
+- [Jogo da memória](projetos-javascript/jogo-da-memoria.html) — ache os pares
+- [Força da senha](projetos-javascript/forca-da-senha.html) — fraca, média ou forte
 
 **C++ ⚙️**
 
@@ -83,6 +89,9 @@ para alunos do ensino médio. Veja o índice completo em
 - [Cadastro de alunos](projetos-cpp/cadastro-de-alunos.cpp) — média da turma e maior nota
 - [Calculadora simples](projetos-cpp/calculadora-simples.cpp) — quatro operações com menu
 - [Verificador de número primo](projetos-cpp/verificador-de-numero-primo.cpp) — primos até 100
+- [Conversor binário](projetos-cpp/conversor-binario.cpp) — decimal para binário
+- [Fibonacci](projetos-cpp/fibonacci.cpp) — sequência clássica
+- [Ordenador de números](projetos-cpp/ordenador-de-numeros.cpp) — método da bolha
 
 Cada arquivo traz os conceitos trabalhados e desafios para os alunos
 continuarem.

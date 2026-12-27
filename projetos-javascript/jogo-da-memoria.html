@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo da Memória</title>
+<!--
+  Jogo da memória
+  ===============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - embaralhar uma lista de cartas
+  - criar botões na página com createElement
+  - guardar as duas cartas viradas e comparar
+  - contar os pares encontrados
+
+  Desafios para os alunos:
+  1. Contar quantas tentativas o jogador fez.
+  2. Adicionar um cronômetro para a partida.
+  3. Aumentar para 6 pares de cartas.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+  #tabuleiro { display: grid; grid-template-columns: repeat(4, 80px);
+               gap: 10px; justify-content: center; }
+  .carta { font-size: 2em; height: 80px; cursor: pointer; }
+  #mensagem { font-size: 1.2em; font-weight: bold; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Jogo da Memória</h1>
+  <p>Encontre os 4 pares de emojis!</p>
+  <div id="tabuleiro"></div>
+  <p id="mensagem"></p>
+
+<script>
+const emojis = ["🍎", "🚗", "🐶", "⚽"];
+let cartas = emojis.concat(emojis);  // cada emoji duas vezes
+cartas.sort(function () { return Math.random() - 0.5; });  // embaralha
+
+let viradas = [];   // cartas viradas nesta jogada
+let pares = 0;
+
+const tabuleiro = document.getElementById("tabuleiro");
+cartas.forEach(function (emoji) {
+  const botao = document.createElement("button");
+  botao.className = "carta";
+  botao.textContent = "❓";
+  botao.onclick = function () { virar(botao, emoji); };
+  tabuleiro.appendChild(botao);
+});
+
+function virar(botao, emoji) {
+  if (botao.textContent !== "❓" || viradas.length === 2) return;
+  botao.textContent = emoji;
+  viradas.push({ botao: botao, emoji: emoji });
+  if (viradas.length < 2) return;
+
+  if (viradas[0].emoji === viradas[1].emoji) {
+    pares++;
+    viradas = [];
+    if (pares === emojis.length) {
+      document.getElementById("mensagem").textContent =
+        "Parabéns, você achou todos os pares! 🎉";
+    }
+  } else {
+    const erradas = viradas;
+    viradas = [];
+    setTimeout(function () {
+      erradas[0].botao.textContent = "❓";
+      erradas[1].botao.textContent = "❓";
+    }, 800);
+  }
+}
+</script>
+</body>
+</html>

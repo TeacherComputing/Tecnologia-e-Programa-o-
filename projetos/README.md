@@ -16,6 +16,9 @@ alunos continuarem.
 | [contador-de-vogais-e-palavras.py](../projetos-python/contador-de-vogais-e-palavras.py) | Analisa um texto: palavras, vogais e consoantes | strings, laço `for`, `split()` |
 | [conversor-de-moedas.py](../projetos-python/conversor-de-moedas.py) | Converte entre real, dólar e euro com a cotação do dia | funções, menu com `while`, formatação de valores |
 | [organizador-de-tarefas.py](../projetos-python/organizador-de-tarefas.py) | Cadastra e conclui tarefas, salvando em arquivo de texto | lista de dicionários, leitura/escrita de arquivo, funções |
+| [jogo-da-forca.py](../projetos-python/jogo-da-forca.py) | Adivinhar a palavra letra por letra | `random.choice()`, conjunto, `join()` |
+| [caixa-eletronico.py](../projetos-python/caixa-eletronico.py) | Saldo, depósito e saque simulados | validação, formatação de dinheiro, menu |
+| [sorteador-de-alunos.py](../projetos-python/sorteador-de-alunos.py) | Sorteia alunos sem repetir | lista, `shuffle()`, `pop()` |
 
 Para executar um projeto em Python:
 
@@ -36,6 +39,9 @@ sem instalar nada.
 | [calculadora-simples.html](../projetos-javascript/calculadora-simples.html) | Calculadora com botões e visor | cliques, variáveis, decisões |
 | [gerador-de-senhas.html](../projetos-javascript/gerador-de-senhas.html) | Gera senha aleatória do tamanho escolhido | `Math.random()`, laço `for`, copiar texto |
 | [lista-de-tarefas.html](../projetos-javascript/lista-de-tarefas.html) | Adicionar, concluir e apagar tarefas na página | listas, `createElement`, eventos |
+| [cronometro.html](../projetos-javascript/cronometro.html) | Iniciar, pausar e zerar o tempo | `setInterval`, `padStart` |
+| [jogo-da-memoria.html](../projetos-javascript/jogo-da-memoria.html) | Achar os pares de cartas | embaralhar lista, `createElement`, comparação |
+| [forca-da-senha.html](../projetos-javascript/forca-da-senha.html) | Mostra se a senha digitada é fraca ou forte | `oninput`, expressões regulares, pontuação |
 
 ## C++ ⚙️
 
@@ -46,6 +52,9 @@ sem instalar nada.
 | [cadastro-de-alunos.cpp](../projetos-cpp/cadastro-de-alunos.cpp) | Cadastra alunos, média da turma e maior nota | `struct`, `vector`, laços |
 | [calculadora-simples.cpp](../projetos-cpp/calculadora-simples.cpp) | Quatro operações básicas com menu | funções, `switch`, divisão por zero |
 | [verificador-de-numero-primo.cpp](../projetos-cpp/verificador-de-numero-primo.cpp) | Testa se um número é primo e lista os primos até 100 | função `bool`, operador `%`, laços aninhados |
+| [conversor-binario.cpp](../projetos-cpp/conversor-binario.cpp) | Converte decimal para binário | operador `%`, divisão inteira, `string` |
+| [fibonacci.cpp](../projetos-cpp/fibonacci.cpp) | Mostra os termos da sequência de Fibonacci | laço `for`, variáveis que avançam juntas |
+| [ordenador-de-numeros.cpp](../projetos-cpp/ordenador-de-numeros.cpp) | Ordena números com o método da bolha | vetor, laços aninhados, troca de valores |
 
 Para compilar e executar um projeto em C++:
 

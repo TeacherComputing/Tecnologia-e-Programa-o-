@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Força da Senha</title>
+<!--
+  Verificador de força de senha
+  =============================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - reagir enquanto digita, com oninput
+  - testar o texto com expressões regulares simples
+  - somar pontos e classificar com if / else
+  - mudar a cor do resultado
+
+  Desafios para os alunos:
+  1. Mostrar uma barrinha colorida de força.
+  2. Avisar quais itens faltam (número, símbolo...).
+  3. Bloquear senhas óbvias como "123456" e "senha".
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  input { font-size: 1.2em; padding: 10px; width: 280px; text-align: center; }
+  #resultado { font-size: 1.3em; font-weight: bold; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Força da Senha</h1>
+  <p>Digite uma senha e veja se ela é forte:</p>
+  <input id="senha" type="text" placeholder="Digite aqui..." oninput="verificar()">
+  <p id="resultado"></p>
+
+<script>
+function verificar() {
+  const senha = document.getElementById("senha").value;
+  const resultado = document.getElementById("resultado");
+  if (senha === "") { resultado.textContent = ""; return; }
+
+  let pontos = 0;
+  if (senha.length >= 8) pontos++;          // tamanho mínimo
+  if (senha.length >= 12) pontos++;         // senha longa
+  if (/[a-z]/.test(senha)) pontos++;        // letra minúscula
+  if (/[A-Z]/.test(senha)) pontos++;        // letra maiúscula
+  if (/[0-9]/.test(senha)) pontos++;        // número
+  if (/[^a-zA-Z0-9]/.test(senha)) pontos++; // símbolo
+
+  let texto, cor;
+  if (pontos <= 2)      { texto = "Senha fraca 😟";  cor = "red"; }
+  else if (pontos <= 4) { texto = "Senha média 😐";  cor = "orange"; }
+  else                  { texto = "Senha forte 💪";  cor = "green"; }
+
+  resultado.textContent = texto;
+  resultado.style.color = cor;
+}
+</script>
+</body>
+</html>

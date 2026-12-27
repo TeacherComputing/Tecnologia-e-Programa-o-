@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cronômetro</title>
+<!--
+  Cronômetro
+  ==========
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - contar o tempo com setInterval
+  - converter segundos em minutos e segundos
+  - formatar com padStart
+  - iniciar, pausar e zerar com botões
+
+  Desafios para os alunos:
+  1. Adicionar centésimos de segundo.
+  2. Botão de volta (lap) guardando os tempos parciais.
+  3. Contagem regressiva a partir de um tempo escolhido.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+  #tempo { font-size: 3.5em; font-weight: bold; }
+  button { font-size: 1.1em; padding: 12px 20px; margin: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Cronômetro</h1>
+  <p id="tempo">00:00</p>
+  <button onclick="iniciar()">▶ Iniciar</button>
+  <button onclick="pausar()">⏸ Pausar</button>
+  <button onclick="zerar()">↺ Zerar</button>
+
+<script>
+let segundos = 0;
+let relogio = null;  // guarda o setInterval quando está rodando
+
+function mostrar() {
+  const min = String(Math.floor(segundos / 60)).padStart(2, "0");
+  const seg = String(segundos % 60).padStart(2, "0");
+  document.getElementById("tempo").textContent = min + ":" + seg;
+}
+
+function iniciar() {
+  if (relogio !== null) return;  // já está rodando
+  relogio = setInterval(function () {
+    segundos++;
+    mostrar();
+  }, 1000);
+}
+
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+}
+
+function zerar() {
+  pausar();
+  segundos = 0;
+  mostrar();
+}
+</script>
+</body>
+</html>
