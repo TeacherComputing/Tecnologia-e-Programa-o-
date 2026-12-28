@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Compras</title>
+<!--
+  Lista de compras
+  ================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - guardar os itens numa lista de objetos
+  - somar preço × quantidade para achar o total
+  - marcar o item como comprado e riscar o texto
+  - redesenhar a lista na página a cada mudança
+
+  Desafios para os alunos:
+  1. Mostrar quanto falta gastar só com os itens não comprados.
+  2. Ordenar a lista por nome ou por preço.
+  3. Avisar quando o total passar de um orçamento escolhido.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  input { font-size: 1.1em; padding: 8px; margin: 4px; }
+  button { font-size: 1em; padding: 8px 14px; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { font-size: 1.15em; margin: 8px 0; }
+  .comprado { text-decoration: line-through; color: #888; }
+  #total { font-size: 1.4em; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>Lista de Compras</h1>
+  <p>Adicione os itens, marque o que já comprou e veja o total.</p>
+  <input id="nome" placeholder="Item (ex.: arroz)">
+  <input id="preco" type="number" step="0.01" min="0" placeholder="Preço R$" style="width:110px">
+  <input id="quantidade" type="number" min="1" value="1" style="width:70px">
+  <button onclick="adicionar()">Adicionar</button>
+  <ul id="lista"></ul>
+  <p id="total"></p>
+
+<script>
+// Cada item é um objeto: nome, preço, quantidade e se já foi comprado.
+let itens = [];
+
+// Soma preço × quantidade de todos os itens da lista.
+function calcularTotal(lista) {
+  let soma = 0;
+  for (const item of lista) soma += item.preco * item.quantidade;
+  return soma;
+}
+
+function adicionar() {
+  const nome = document.getElementById("nome").value.trim();
+  const preco = Number(document.getElementById("preco").value);
+  const quantidade = Number(document.getElementById("quantidade").value);
+  if (nome === "" || preco < 0 || quantidade < 1) return;
+  itens.push({ nome: nome, preco: preco, quantidade: quantidade,
+               comprado: false });
+  document.getElementById("nome").value = "";
+  document.getElementById("preco").value = "";
+  desenhar();
+}
+
+function alternarComprado(i) {
+  itens[i].comprado = !itens[i].comprado;
+  desenhar();
+}
+
+function remover(i) {
+  itens.splice(i, 1);   // tira o item da lista
+  desenhar();
+}
+
+function desenhar() {
+  const ul = document.getElementById("lista");
+  ul.innerHTML = "";
+  itens.forEach(function (item, i) {
+    const li = document.createElement("li");
+    const texto = document.createElement("span");
+    texto.textContent = item.quantidade + "× " + item.nome +
+      " — R$ " + (item.preco * item.quantidade).toFixed(2) + " ";
+    if (item.comprado) texto.className = "comprado";
+    const btnComprar = document.createElement("button");
+    btnComprar.textContent = item.comprado ? "Desmarcar" : "✔ Comprei";
+    btnComprar.onclick = function () { alternarComprado(i); };
+    const btnRemover = document.createElement("button");
+    btnRemover.textContent = "🗑";
+    btnRemover.onclick = function () { remover(i); };
+    li.appendChild(texto);
+    li.appendChild(btnComprar);
+    li.appendChild(btnRemover);
+    ul.appendChild(li);
+  });
+  const comprados = itens.filter(function (i) { return i.comprado; }).length;
+  document.getElementById("total").textContent =
+    "Total: R$ " + calcularTotal(itens).toFixed(2) +
+    " (" + comprados + " de " + itens.length + " itens comprados)";
+}
+
+desenhar();
+</script>
+</body>
+</html>

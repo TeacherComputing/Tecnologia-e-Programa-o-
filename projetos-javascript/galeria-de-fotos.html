@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Galeria de Fotos</title>
+<!--
+  Galeria de fotos
+  ================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+  (Sem imagens externas: cada "foto" é um bloco colorido com emoji.)
+
+  Conceitos trabalhados:
+  - guardar as fotos numa lista de objetos
+  - navegar com anterior/próxima dando a volta na lista
+  - miniaturas clicáveis que pulam direto para a foto
+  - mudar cor e texto da página com style e textContent
+
+  Desafios para os alunos:
+  1. Adicionar um modo automático que troca a foto a cada 3 segundos.
+  2. Usar fotos de verdade trocando o emoji por uma imagem.
+  3. Mostrar uma barra de progresso da galeria.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #foto { width: 460px; max-width: 92%; height: 300px; margin: 16px auto;
+          border-radius: 16px; font-size: 7em; line-height: 300px; }
+  #legenda { font-size: 1.3em; font-weight: bold; }
+  #contador { color: #555; }
+  button { font-size: 1.2em; padding: 10px 20px; margin: 6px; cursor: pointer; }
+  .miniatura { font-size: 1.8em; width: 58px; height: 58px; padding: 0;
+               border-radius: 10px; border: 3px solid transparent; }
+  .miniatura.atual { border-color: #333; }
+</style>
+</head>
+<body>
+  <h1>Galeria de Fotos</h1>
+  <p>Use os botões ou clique numa miniatura para trocar de foto.</p>
+  <div id="foto"></div>
+  <p id="legenda"></p>
+  <p id="contador"></p>
+  <button onclick="anterior()">⬅ Anterior</button>
+  <button onclick="proxima()">Próxima ➡</button>
+  <div id="miniaturas"></div>
+
+<script>
+// Cada "foto" é um objeto: emoji, cor de fundo e legenda.
+const FOTOS = [
+  { emoji: "🏖️", cor: "#ffe3a3", legenda: "Praia no fim de tarde" },
+  { emoji: "🏍️", cor: "#cfe8ff", legenda: "Passeio de moto na estrada" },
+  { emoji: "🌅", cor: "#ffd3b6", legenda: "Pôr do sol perto do rio" },
+  { emoji: "💻", cor: "#d9f2d9", legenda: "Programando um projeto novo" },
+  { emoji: "🐶", cor: "#f6d7ff", legenda: "Companheiro de quatro patas" },
+  { emoji: "⚽", cor: "#fff3b0", legenda: "Futebol com os amigos" }
+];
+
+let atual = 0;   // índice da foto que está na tela
+
+// Garante que o índice sempre caiba na lista, dando a volta:
+// depois da última foto volta para a primeira, e vice-versa.
+function indiceValido(i) {
+  return ((i % FOTOS.length) + FOTOS.length) % FOTOS.length;
+}
+
+function mostrar(i) {
+  atual = indiceValido(i);
+  const foto = FOTOS[atual];
+  const div = document.getElementById("foto");
+  div.textContent = foto.emoji;
+  div.style.background = foto.cor;
+  document.getElementById("legenda").textContent = foto.legenda;
+  document.getElementById("contador").textContent =
+    "Foto " + (atual + 1) + " de " + FOTOS.length;
+  desenharMiniaturas();
+}
+
+function proxima() { mostrar(atual + 1); }
+function anterior() { mostrar(atual - 1); }
+
+function desenharMiniaturas() {
+  const div = document.getElementById("miniaturas");
+  div.innerHTML = "";
+  FOTOS.forEach(function (foto, i) {
+    const botao = document.createElement("button");
+    botao.className = "miniatura" + (i === atual ? " atual" : "");
+    botao.textContent = foto.emoji;
+    botao.style.background = foto.cor;
+    botao.onclick = function () { mostrar(i); };
+    div.appendChild(botao);
+  });
+}
+
+mostrar(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pomodoro</title>
+<!--
+  Pomodoro visual
+  ===============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - alternar entre tempo de foco e tempo de pausa
+  - contar os segundos com setInterval
+  - mostrar o progresso com a largura de uma barra
+  - formatar minutos e segundos com padStart
+
+  Desafios para os alunos:
+  1. Tocar um som quando o tempo acabar.
+  2. Contar quantos ciclos de foco foram concluídos.
+  3. Depois de 4 focos, fazer uma pausa longa de 15 minutos.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #modo { font-size: 1.4em; font-weight: bold; }
+  #tempo { font-size: 4em; font-weight: bold; margin: 10px 0; }
+  #trilho { width: 420px; max-width: 90%; height: 22px; margin: 16px auto;
+            background: #ddd; border-radius: 11px; overflow: hidden; }
+  #barra { height: 100%; width: 0%; background: #27ae60; }
+  input { font-size: 1.1em; width: 70px; padding: 6px; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Pomodoro</h1>
+  <p>Estude com foco, depois descanse. O ciclo se repete sozinho!</p>
+  <p>
+    Foco (min): <input id="minFoco" type="number" value="25" min="1">
+    Pausa (min): <input id="minPausa" type="number" value="5" min="1">
+  </p>
+  <p id="modo">🎯 Hora de focar</p>
+  <p id="tempo">25:00</p>
+  <div id="trilho"><div id="barra"></div></div>
+  <button onclick="iniciar()">▶ Iniciar</button>
+  <button onclick="pausar()">⏸ Pausar</button>
+  <button onclick="zerar()">↺ Zerar</button>
+
+<script>
+let modo = "foco";       // "foco" ou "pausa"
+let restante = 25 * 60;  // segundos que faltam
+let total = 25 * 60;     // segundos do ciclo atual (para a barra)
+let relogio = null;
+
+// Transforma segundos em texto "MM:SS" (ex.: 65 -> "01:05").
+function formatar(segundos) {
+  const m = Math.floor(segundos / 60);
+  const s = segundos % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function mostrar() {
+  document.getElementById("tempo").textContent = formatar(restante);
+  document.getElementById("modo").textContent =
+    modo === "foco" ? "🎯 Hora de focar" : "☕ Hora da pausa";
+  const porcentagem = total === 0 ? 0 : (1 - restante / total) * 100;
+  const barra = document.getElementById("barra");
+  barra.style.width = porcentagem + "%";
+  barra.style.background = modo === "foco" ? "#27ae60" : "#2980b9";
+}
+
+// Lê os minutos digitados e prepara o ciclo do modo atual.
+function prepararCiclo() {
+  const minutos = Number(document.getElementById(
+    modo === "foco" ? "minFoco" : "minPausa").value) || 1;
+  total = minutos * 60;
+  restante = total;
+}
+
+function iniciar() {
+  if (relogio !== null) return;   // já está contando
+  relogio = setInterval(function () {
+    restante--;
+    if (restante <= 0) {
+      // Acabou o ciclo: troca de modo e já começa o próximo.
+      modo = modo === "foco" ? "pausa" : "foco";
+      prepararCiclo();
+    }
+    mostrar();
+  }, 1000);
+}
+
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+}
+
+function zerar() {
+  pausar();
+  modo = "foco";
+  prepararCiclo();
+  mostrar();
+}
+
+mostrar();
+</script>
+</body>
+</html>

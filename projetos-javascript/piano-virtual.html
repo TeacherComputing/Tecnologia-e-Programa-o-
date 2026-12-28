@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Piano Virtual</title>
+<!--
+  Piano virtual
+  =============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - gerar som com a WebAudio API (oscilador), sem arquivos de áudio
+  - relacionar cada nota à sua frequência em hertz
+  - tocar com o mouse e também com o teclado do computador
+  - criar as teclas na página com createElement
+
+  Desafios para os alunos:
+  1. Adicionar as teclas pretas (notas sustenidas).
+  2. Gravar uma sequência de notas e tocar de volta.
+  3. Mudar o timbre do oscilador (sine, square, triangle).
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #teclado { display: flex; justify-content: center; gap: 4px; }
+  .tecla { width: 64px; height: 200px; font-size: 1.1em; cursor: pointer;
+           background: white; border: 2px solid #333; border-radius: 0 0 8px 8px;
+           display: flex; align-items: flex-end; justify-content: center;
+           padding-bottom: 12px; }
+  .tecla:active { background: #ffe08a; }
+  #nota { font-size: 1.4em; font-weight: bold; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Piano Virtual</h1>
+  <p>Clique nas teclas ou use as letras <strong>A S D F G H J K</strong> do teclado.</p>
+  <div id="teclado"></div>
+  <p id="nota"></p>
+
+<script>
+// Cada nota tem nome, frequência em hertz e a letra do teclado.
+// Frequências da oitava do Dó central (C4 = 261,63 Hz).
+const NOTAS = [
+  { nome: "Dó",  frequencia: 261.63, tecla: "a" },
+  { nome: "Ré",  frequencia: 293.66, tecla: "s" },
+  { nome: "Mi",  frequencia: 329.63, tecla: "d" },
+  { nome: "Fá",  frequencia: 349.23, tecla: "f" },
+  { nome: "Sol", frequencia: 392.00, tecla: "g" },
+  { nome: "Lá",  frequencia: 440.00, tecla: "h" },
+  { nome: "Si",  frequencia: 493.88, tecla: "j" },
+  { nome: "Dó",  frequencia: 523.25, tecla: "k" }
+];
+
+let audio = null;   // o contexto de áudio é criado no primeiro clique
+
+// Toca uma nota: cria um oscilador na frequência pedida e
+// diminui o volume aos poucos para o som não cortar de repente.
+function tocar(nota) {
+  if (audio === null) audio = new AudioContext();
+  const oscilador = audio.createOscillator();
+  const volume = audio.createGain();
+  oscilador.frequency.value = nota.frequencia;
+  oscilador.type = "sine";
+  volume.gain.setValueAtTime(0.5, audio.currentTime);
+  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 1);
+  oscilador.connect(volume);
+  volume.connect(audio.destination);
+  oscilador.start();
+  oscilador.stop(audio.currentTime + 1);
+  document.getElementById("nota").textContent =
+    "♪ " + nota.nome + " (" + nota.frequencia + " Hz)";
+}
+
+// Procura a nota correspondente a uma letra do teclado.
+function notaDaTecla(letra) {
+  return NOTAS.find(function (nota) { return nota.tecla === letra; });
+}
+
+// Cria uma tecla na página para cada nota.
+const teclado = document.getElementById("teclado");
+NOTAS.forEach(function (nota) {
+  const botao = document.createElement("button");
+  botao.className = "tecla";
+  botao.textContent = nota.nome;
+  botao.onclick = function () { tocar(nota); };
+  teclado.appendChild(botao);
+});
+
+// Também toca quando o aluno aperta a letra no teclado.
+document.addEventListener("keydown", function (evento) {
+  const nota = notaDaTecla(evento.key.toLowerCase());
+  if (nota) tocar(nota);
+});
+</script>
+</body>
+</html>

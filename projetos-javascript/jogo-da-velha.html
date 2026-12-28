@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo da Velha</title>
+<!--
+  Jogo da velha
+  =============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - guardar o tabuleiro numa lista de 9 posições
+  - conferir as 8 linhas que dão vitória
+  - fazer o computador bloquear e tentar vencer
+  - contar o placar de várias partidas
+
+  Desafios para os alunos:
+  1. Fazer o computador nunca perder (jogar sempre no centro/cantos).
+  2. Destacar com cor a linha vencedora.
+  3. Permitir escolher jogar com X ou com O.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #tabuleiro { display: grid; grid-template-columns: repeat(3, 90px);
+               gap: 8px; justify-content: center; margin: 16px auto; }
+  .casa { font-size: 2.4em; height: 90px; cursor: pointer; }
+  #mensagem { font-size: 1.2em; font-weight: bold; min-height: 1.5em; }
+  button, select { font-size: 1em; padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Jogo da Velha</h1>
+  <p>Você é o <strong>X</strong>. Faça uma linha de três para vencer!</p>
+  <label>Modo:
+    <select id="modo" onchange="reiniciar()">
+      <option value="computador">Contra o computador</option>
+      <option value="dois">Dois jogadores</option>
+    </select>
+  </label>
+  <div id="tabuleiro"></div>
+  <p id="mensagem"></p>
+  <p id="placar"></p>
+  <button onclick="reiniciar()">Nova partida</button>
+
+<script>
+// O tabuleiro é uma lista de 9 casas: "" (vazia), "X" ou "O".
+let tabuleiro = ["", "", "", "", "", "", "", "", ""];
+let vez = "X";          // de quem é a vez
+let acabou = false;
+let vitoriasX = 0, vitoriasO = 0, empates = 0;
+
+// As 8 linhas que vencem: 3 horizontais, 3 verticais, 2 diagonais.
+const LINHAS = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+// Devolve "X", "O", "empate" ou null (o jogo continua).
+function vencedor(tab) {
+  for (const linha of LINHAS) {
+    const [a, b, c] = linha;
+    if (tab[a] !== "" && tab[a] === tab[b] && tab[a] === tab[c]) {
+      return tab[a];
+    }
+  }
+  if (tab.every(function (casa) { return casa !== ""; })) return "empate";
+  return null;
+}
+
+// Escolhe a jogada do computador: vencer, bloquear ou sortear.
+function jogadaComputador(tab) {
+  const livres = [];
+  tab.forEach(function (casa, i) { if (casa === "") livres.push(i); });
+  // 1) Se dá para vencer agora, vence.
+  for (const i of livres) {
+    tab[i] = "O";
+    const venceu = vencedor(tab) === "O";
+    tab[i] = "";
+    if (venceu) return i;
+  }
+  // 2) Se o jogador vai vencer, bloqueia.
+  for (const i of livres) {
+    tab[i] = "X";
+    const ameaca = vencedor(tab) === "X";
+    tab[i] = "";
+    if (ameaca) return i;
+  }
+  // 3) Senão, joga numa casa livre sorteada.
+  return livres[Math.floor(Math.random() * livres.length)];
+}
+
+function desenhar() {
+  const div = document.getElementById("tabuleiro");
+  div.innerHTML = "";
+  tabuleiro.forEach(function (casa, i) {
+    const botao = document.createElement("button");
+    botao.className = "casa";
+    botao.textContent = casa;
+    botao.onclick = function () { jogar(i); };
+    div.appendChild(botao);
+  });
+  document.getElementById("placar").textContent =
+    "Placar — X: " + vitoriasX + " | O: " + vitoriasO + " | Empates: " + empates;
+}
+
+function jogar(i) {
+  if (acabou || tabuleiro[i] !== "") return;
+  tabuleiro[i] = vez;
+  if (conferirFim()) return;
+  vez = vez === "X" ? "O" : "X";
+  desenhar();
+  // No modo contra o computador, ele responde logo em seguida.
+  const modo = document.getElementById("modo").value;
+  if (modo === "computador" && vez === "O") {
+    setTimeout(function () {
+      tabuleiro[jogadaComputador(tabuleiro)] = "O";
+      if (!conferirFim()) { vez = "X"; desenhar(); }
+    }, 400);
+  }
+}
+
+function conferirFim() {
+  const resultado = vencedor(tabuleiro);
+  if (resultado === null) return false;
+  acabou = true;
+  desenhar();
+  const msg = document.getElementById("mensagem");
+  if (resultado === "empate") { empates++; msg.textContent = "Deu velha! Empate. 🤝"; }
+  else if (resultado === "X") { vitoriasX++; msg.textContent = "X venceu! 🎉"; }
+  else { vitoriasO++; msg.textContent = "O venceu! 🎉"; }
+  desenhar();
+  return true;
+}
+
+function reiniciar() {
+  tabuleiro = ["", "", "", "", "", "", "", "", ""];
+  vez = "X";
+  acabou = false;
+  document.getElementById("mensagem").textContent = "";
+  desenhar();
+}
+
+desenhar();
+</script>
+</body>
+</html>

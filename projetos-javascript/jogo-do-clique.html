@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo do Clique Rápido</title>
+<!--
+  Jogo do clique rápido
+  =====================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - contar cliques numa variável
+  - limitar o tempo da partida com setInterval
+  - guardar o recorde entre partidas
+  - calcular cliques por segundo
+
+  Desafios para os alunos:
+  1. Deixar o jogador escolher 5, 10 ou 30 segundos.
+  2. Fazer o botão mudar de lugar a cada clique.
+  3. Mostrar uma medalha conforme o resultado.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #cliques { font-size: 3.5em; font-weight: bold; margin: 10px 0; }
+  #tempo { font-size: 1.4em; font-weight: bold; color: #c0392b; }
+  #botaoClique { font-size: 1.6em; padding: 40px 60px; cursor: pointer;
+                 border-radius: 16px; }
+  #mensagem { font-size: 1.2em; font-weight: bold; min-height: 1.5em; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Jogo do Clique Rápido</h1>
+  <p>Quantos cliques você consegue em 10 segundos?</p>
+  <p id="tempo">⏰ 10s</p>
+  <p id="cliques">0</p>
+  <button id="botaoClique" onclick="clicar()">CLIQUE AQUI!</button>
+  <p id="mensagem"></p>
+  <p id="recorde"></p>
+  <button onclick="comecar()">▶ Começar</button>
+
+<script>
+const DURACAO = 10;    // segundos de cada partida
+let cliques = 0;
+let restante = DURACAO;
+let jogando = false;
+let recorde = 0;
+let relogio = null;
+
+function comecar() {
+  clearInterval(relogio);
+  cliques = 0;
+  restante = DURACAO;
+  jogando = true;
+  document.getElementById("mensagem").textContent = "Valendo!";
+  mostrar();
+  relogio = setInterval(function () {
+    restante--;
+    mostrar();
+    if (restante <= 0) terminar();
+  }, 1000);
+}
+
+function clicar() {
+  if (!jogando) return;   // só conta durante a partida
+  cliques++;
+  mostrar();
+}
+
+function terminar() {
+  clearInterval(relogio);
+  jogando = false;
+  if (cliques > recorde) recorde = cliques;
+  const porSegundo = (cliques / DURACAO).toFixed(1);
+  document.getElementById("mensagem").textContent =
+    "Tempo esgotado! " + cliques + " cliques (" +
+    porSegundo + " por segundo). 🎉";
+  document.getElementById("recorde").textContent =
+    "🏆 Recorde: " + recorde + " cliques";
+  mostrar();
+}
+
+function mostrar() {
+  document.getElementById("cliques").textContent = cliques;
+  document.getElementById("tempo").textContent = "⏰ " + restante + "s";
+}
+
+mostrar();
+</script>
+</body>
+</html>

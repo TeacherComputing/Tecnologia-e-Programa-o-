@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sorteador de Nomes</title>
+<!--
+  Sorteador de nomes
+  ==================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - transformar o texto digitado numa lista de nomes
+  - sortear sem repetir, tirando o nome da lista
+  - animação com setInterval antes de revelar o sorteado
+  - guardar o histórico de quem já saiu
+
+  Desafios para os alunos:
+  1. Permitir sortear equipes de 2 ou 3 alunos de uma vez.
+  2. Salvar a lista de nomes para a próxima aula.
+  3. Mostrar quantos nomes ainda faltam sortear.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  textarea { width: 320px; height: 140px; font-size: 1.1em; padding: 10px; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 6px; cursor: pointer; }
+  #sorteado { font-size: 2.2em; font-weight: bold; min-height: 1.4em;
+              color: #27ae60; }
+  #historico { color: #555; }
+</style>
+</head>
+<body>
+  <h1>Sorteador de Nomes</h1>
+  <p>Digite um nome por linha. Ninguém é sorteado duas vezes!</p>
+  <textarea id="nomes" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego"></textarea>
+  <p>
+    <button onclick="sortear()">🎲 Sortear</button>
+    <button onclick="reiniciar()">↺ Reiniciar sorteio</button>
+  </p>
+  <p id="sorteado"></p>
+  <p id="historico"></p>
+
+<script>
+let restantes = [];   // nomes que ainda podem sair
+let jaSairam = [];    // histórico, na ordem do sorteio
+
+// Lê os nomes do campo de texto: um por linha, sem linhas vazias.
+function lerNomes() {
+  return document.getElementById("nomes").value
+    .split("\n")
+    .map(function (nome) { return nome.trim(); })
+    .filter(function (nome) { return nome !== ""; });
+}
+
+function sortear() {
+  // Na primeira vez (ou depois de reiniciar), carrega a lista.
+  if (restantes.length === 0 && jaSairam.length === 0) {
+    restantes = lerNomes();
+  }
+  const tela = document.getElementById("sorteado");
+  if (restantes.length === 0) {
+    tela.textContent = "Todos já foram sorteados! 🎉";
+    return;
+  }
+  // Animação: mostra nomes passando rápido por 1 segundo.
+  let voltas = 0;
+  const animacao = setInterval(function () {
+    const i = Math.floor(Math.random() * restantes.length);
+    tela.textContent = restantes[i];
+    voltas++;
+    if (voltas >= 10) {
+      clearInterval(animacao);
+      revelar();
+    }
+  }, 100);
+}
+
+// Tira um nome da lista de restantes e mostra como sorteado.
+function revelar() {
+  const i = Math.floor(Math.random() * restantes.length);
+  const nome = restantes.splice(i, 1)[0];  // remove para não repetir
+  jaSairam.push(nome);
+  document.getElementById("sorteado").textContent = "🎉 " + nome;
+  document.getElementById("historico").textContent =
+    "Já saíram: " + jaSairam.join(", ") +
+    " | Faltam: " + restantes.length;
+}
+
+function reiniciar() {
+  restantes = [];
+  jaSairam = [];
+  document.getElementById("sorteado").textContent = "";
+  document.getElementById("historico").textContent = "";
+}
+</script>
+</body>
+</html>

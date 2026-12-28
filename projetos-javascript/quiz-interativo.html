@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Interativo</title>
+<!--
+  Quiz interativo
+  ===============
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - guardar perguntas e respostas numa lista de objetos
+  - contar o tempo de cada pergunta com setInterval
+  - somar pontos e mostrar o resultado final
+  - criar os botões de resposta com createElement
+
+  Desafios para os alunos:
+  1. Adicionar mais perguntas de outra matéria.
+  2. Dar pontos extras para quem responde rápido.
+  3. Embaralhar a ordem das perguntas a cada partida.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  #pergunta { font-size: 1.4em; font-weight: bold; min-height: 2em; }
+  #opcoes button { display: block; width: 320px; margin: 8px auto;
+                   font-size: 1.1em; padding: 12px; cursor: pointer; }
+  #tempo { font-size: 1.2em; font-weight: bold; color: #c0392b; }
+  #mensagem { font-size: 1.2em; font-weight: bold; min-height: 1.5em; }
+  button { font-size: 1em; padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Quiz Interativo</h1>
+  <p>Responda antes que o tempo acabe: 15 segundos por pergunta!</p>
+  <p id="progresso"></p>
+  <p id="tempo"></p>
+  <p id="pergunta"></p>
+  <div id="opcoes"></div>
+  <p id="mensagem"></p>
+  <button onclick="comecar()">Começar / Jogar de novo</button>
+
+<script>
+// Cada pergunta tem o texto, as opções e o índice da resposta certa.
+const PERGUNTAS = [
+  { texto: "Qual linguagem roda direto no navegador?",
+    opcoes: ["Python", "JavaScript", "C++", "Java"], certa: 1 },
+  { texto: "Quanto é 7 × 8?",
+    opcoes: ["54", "56", "64", "48"], certa: 1 },
+  { texto: "Qual símbolo guarda um comentário em Python?",
+    opcoes: ["//", "/*", "#", "--"], certa: 2 },
+  { texto: "Quantos bits tem 1 byte?",
+    opcoes: ["4", "8", "16", "100"], certa: 1 },
+  { texto: "O que significa a sigla HTML?",
+    opcoes: ["Linguagem de marcação de hipertexto", "Programa de e-mail",
+             "Tipo de memória", "Rede sem fio"], certa: 0 },
+  { texto: "Qual destes é um sistema operacional?",
+    opcoes: ["Chrome", "Word", "Linux", "Excel"], certa: 2 }
+];
+
+let atual = 0;        // número da pergunta atual
+let pontos = 0;
+let segundos = 15;
+let relogio = null;   // guarda o setInterval para poder parar
+
+function comecar() {
+  atual = 0;
+  pontos = 0;
+  mostrarPergunta();
+}
+
+function mostrarPergunta() {
+  clearInterval(relogio);
+  document.getElementById("mensagem").textContent = "";
+  if (atual >= PERGUNTAS.length) { mostrarFinal(); return; }
+  const p = PERGUNTAS[atual];
+  document.getElementById("progresso").textContent =
+    "Pergunta " + (atual + 1) + " de " + PERGUNTAS.length +
+    " | Pontos: " + pontos;
+  document.getElementById("pergunta").textContent = p.texto;
+  const div = document.getElementById("opcoes");
+  div.innerHTML = "";
+  p.opcoes.forEach(function (opcao, i) {
+    const botao = document.createElement("button");
+    botao.textContent = opcao;
+    botao.onclick = function () { responder(i); };
+    div.appendChild(botao);
+  });
+  // Começa a contagem regressiva desta pergunta.
+  segundos = 15;
+  mostrarTempo();
+  relogio = setInterval(function () {
+    segundos--;
+    mostrarTempo();
+    if (segundos <= 0) responder(-1);  // -1 = tempo esgotado
+  }, 1000);
+}
+
+function mostrarTempo() {
+  document.getElementById("tempo").textContent = "⏰ " + segundos + "s";
+}
+
+// Confere a resposta, soma o ponto se acertou e avança.
+function responder(escolha) {
+  clearInterval(relogio);
+  const certa = PERGUNTAS[atual].certa;
+  const msg = document.getElementById("mensagem");
+  if (escolha === certa) { pontos++; msg.textContent = "Acertou! ✅"; }
+  else if (escolha === -1) msg.textContent = "Tempo esgotado! ⏰";
+  else msg.textContent = "Errou. ❌";
+  atual++;
+  setTimeout(mostrarPergunta, 900);
+}
+
+function mostrarFinal() {
+  document.getElementById("pergunta").textContent = "Fim do quiz!";
+  document.getElementById("opcoes").innerHTML = "";
+  document.getElementById("tempo").textContent = "";
+  document.getElementById("progresso").textContent = "";
+  document.getElementById("mensagem").textContent =
+    "Você fez " + pontos + " de " + PERGUNTAS.length + " pontos. 🎉";
+}
+</script>
+</body>
+</html>
