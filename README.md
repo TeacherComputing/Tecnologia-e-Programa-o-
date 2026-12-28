@@ -69,6 +69,16 @@ para alunos do ensino médio. Veja o índice completo em
 - [Jogo da forca](projetos-python/jogo-da-forca.py) — adivinhar a palavra letra por letra
 - [Caixa eletrônico](projetos-python/caixa-eletronico.py) — saldo, depósito e saque
 - [Sorteador de alunos](projetos-python/sorteador-de-alunos.py) — sorteio sem repetir
+- [Agenda de contatos](projetos-python/agenda-de-contatos.py) — cadastrar, buscar e apagar, salvando em arquivo
+- [Controle de gastos](projetos-python/controle-de-gastos.py) — entradas, saídas e resumo por categoria
+- [Jogo da velha](projetos-python/jogo-da-velha.py) — contra o computador, que bloqueia e tenta vencer
+- [Biblioteca de livros](projetos-python/biblioteca-de-livros.py) — emprestar, devolver e buscar
+- [Analisador de notas](projetos-python/analisador-de-notas.py) — média, maior, menor e situação da turma
+- [Validador de CPF](projetos-python/validador-de-cpf.py) — confere os dígitos verificadores
+- [Pomodoro](projetos-python/pomodoro.py) — foco e pausa com contagem regressiva
+- [Cadastro de produtos](projetos-python/cadastro-de-produtos.py) — estoque, vendas e alerta de estoque baixo
+- [Tradutor Morse](projetos-python/tradutor-morse.py) — texto para Morse e Morse para texto
+- [Simulador de eleição](projetos-python/simulador-de-eleicao.py) — votação, apuração e gráfico em texto
 
 **JavaScript 🌐** (abre no navegador, sem instalar nada)
 
@@ -81,6 +91,17 @@ para alunos do ensino médio. Veja o índice completo em
 - [Cronômetro](projetos-javascript/cronometro.html) — iniciar, pausar e zerar
 - [Jogo da memória](projetos-javascript/jogo-da-memoria.html) — ache os pares
 - [Força da senha](projetos-javascript/forca-da-senha.html) — fraca, média ou forte
+- [Jogo da velha](projetos-javascript/jogo-da-velha.html) — contra o computador ou 2 jogadores, com placar
+- [Quiz interativo](projetos-javascript/quiz-interativo.html) — perguntas com tempo e placar
+- [Conversor de moedas](projetos-javascript/conversor-de-moedas.html) — real, dólar e euro com cotação digitada
+- [Lista de compras](projetos-javascript/lista-de-compras.html) — preço, quantidade e total
+- [Pomodoro visual](projetos-javascript/pomodoro.html) — foco/pausa com barra de progresso
+- [Sorteador de nomes](projetos-javascript/sorteador-de-nomes.html) — sorteio sem repetir, com histórico
+- [Calculadora de juros](projetos-javascript/calculadora-de-juros.html) — simples e compostos, mês a mês
+- [Jogo do clique rápido](projetos-javascript/jogo-do-clique.html) — cliques em 10 segundos e recorde
+- [Agenda de contatos](projetos-javascript/agenda-de-contatos.html) — adicionar, buscar e apagar na página
+- [Piano virtual](projetos-javascript/piano-virtual.html) — teclas que tocam sons no navegador
+- [Galeria de fotos](projetos-javascript/galeria-de-fotos.html) — anterior/próxima e miniaturas
 
 **C++ ⚙️**
 
@@ -92,6 +113,18 @@ para alunos do ensino médio. Veja o índice completo em
 - [Conversor binário](projetos-cpp/conversor-binario.cpp) — decimal para binário
 - [Fibonacci](projetos-cpp/fibonacci.cpp) — sequência clássica
 - [Ordenador de números](projetos-cpp/ordenador-de-numeros.cpp) — método da bolha
+- [Agenda de contatos](projetos-cpp/agenda-de-contatos.cpp) — cadastrar, buscar e apagar
+- [Controle de estoque](projetos-cpp/controle-de-estoque.cpp) — produto, preço, quantidade e alerta
+- [Jogo da velha](projetos-cpp/jogo-da-velha.cpp) — tabuleiro 3x3 para dois jogadores
+- [Biblioteca](projetos-cpp/biblioteca.cpp) — cadastrar, emprestar e devolver
+- [Estatísticas de notas](projetos-cpp/estatisticas-de-notas.cpp) — média, mediana, maior e menor
+- [Validador de CPF](projetos-cpp/validador-de-cpf.cpp) — dígitos verificadores
+- [Caixa de loja](projetos-cpp/caixa-de-loja.cpp) — carrinho, desconto e troco
+- [Conversor de unidades](projetos-cpp/conversor-de-unidades.cpp) — comprimento, peso e temperatura
+- [Simulador de eleição](projetos-cpp/simulador-de-eleicao.cpp) — votos, percentuais e vencedor
+- [Tradutor Morse](projetos-cpp/tradutor-morse.cpp) — texto para Morse e volta
+- [Batalha naval](projetos-cpp/batalha-naval.cpp) — tabuleiro 5x5 e tiros
+- [Gerenciador de tarefas](projetos-cpp/gerenciador-de-tarefas.cpp) — prioridade e conclusão
 
 Cada arquivo traz os conceitos trabalhados e desafios para os alunos
 continuarem.

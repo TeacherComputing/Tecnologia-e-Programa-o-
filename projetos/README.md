@@ -19,6 +19,16 @@ alunos continuarem.
 | [jogo-da-forca.py](../projetos-python/jogo-da-forca.py) | Adivinhar a palavra letra por letra | `random.choice()`, conjunto, `join()` |
 | [caixa-eletronico.py](../projetos-python/caixa-eletronico.py) | Saldo, depósito e saque simulados | validação, formatação de dinheiro, menu |
 | [sorteador-de-alunos.py](../projetos-python/sorteador-de-alunos.py) | Sorteia alunos sem repetir | lista, `shuffle()`, `pop()` |
+| [agenda-de-contatos.py](../projetos-python/agenda-de-contatos.py) | cadastrar, buscar e apagar, salvando em arquivo | projeto maior, com menu e validação |
+| [controle-de-gastos.py](../projetos-python/controle-de-gastos.py) | entradas, saídas e resumo por categoria | projeto maior, com menu e validação |
+| [jogo-da-velha.py](../projetos-python/jogo-da-velha.py) | contra o computador, que bloqueia e tenta vencer | projeto maior, com menu e validação |
+| [biblioteca-de-livros.py](../projetos-python/biblioteca-de-livros.py) | emprestar, devolver e buscar | projeto maior, com menu e validação |
+| [analisador-de-notas.py](../projetos-python/analisador-de-notas.py) | média, maior, menor e situação da turma | projeto maior, com menu e validação |
+| [validador-de-cpf.py](../projetos-python/validador-de-cpf.py) | confere os dígitos verificadores | projeto maior, com menu e validação |
+| [pomodoro.py](../projetos-python/pomodoro.py) | foco e pausa com contagem regressiva | projeto maior, com menu e validação |
+| [cadastro-de-produtos.py](../projetos-python/cadastro-de-produtos.py) | estoque, vendas e alerta de estoque baixo | projeto maior, com menu e validação |
+| [tradutor-morse.py](../projetos-python/tradutor-morse.py) | texto para Morse e Morse para texto | projeto maior, com menu e validação |
+| [simulador-de-eleicao.py](../projetos-python/simulador-de-eleicao.py) | votação, apuração e gráfico em texto | projeto maior, com menu e validação |
 
 Para executar um projeto em Python:
 
@@ -42,6 +52,17 @@ sem instalar nada.
 | [cronometro.html](../projetos-javascript/cronometro.html) | Iniciar, pausar e zerar o tempo | `setInterval`, `padStart` |
 | [jogo-da-memoria.html](../projetos-javascript/jogo-da-memoria.html) | Achar os pares de cartas | embaralhar lista, `createElement`, comparação |
 | [forca-da-senha.html](../projetos-javascript/forca-da-senha.html) | Mostra se a senha digitada é fraca ou forte | `oninput`, expressões regulares, pontuação |
+| [jogo-da-velha.html](../projetos-javascript/jogo-da-velha.html) | contra o computador ou 2 jogadores, com placar | projeto maior, interativo na página |
+| [quiz-interativo.html](../projetos-javascript/quiz-interativo.html) | perguntas com tempo e placar | projeto maior, interativo na página |
+| [conversor-de-moedas.html](../projetos-javascript/conversor-de-moedas.html) | real, dólar e euro com cotação digitada | projeto maior, interativo na página |
+| [lista-de-compras.html](../projetos-javascript/lista-de-compras.html) | preço, quantidade e total | projeto maior, interativo na página |
+| [pomodoro.html](../projetos-javascript/pomodoro.html) | foco/pausa com barra de progresso | projeto maior, interativo na página |
+| [sorteador-de-nomes.html](../projetos-javascript/sorteador-de-nomes.html) | sorteio sem repetir, com histórico | projeto maior, interativo na página |
+| [calculadora-de-juros.html](../projetos-javascript/calculadora-de-juros.html) | simples e compostos, mês a mês | projeto maior, interativo na página |
+| [jogo-do-clique.html](../projetos-javascript/jogo-do-clique.html) | cliques em 10 segundos e recorde | projeto maior, interativo na página |
+| [agenda-de-contatos.html](../projetos-javascript/agenda-de-contatos.html) | adicionar, buscar e apagar na página | projeto maior, interativo na página |
+| [piano-virtual.html](../projetos-javascript/piano-virtual.html) | teclas que tocam sons no navegador | projeto maior, interativo na página |
+| [galeria-de-fotos.html](../projetos-javascript/galeria-de-fotos.html) | anterior/próxima e miniaturas | projeto maior, interativo na página |
 
 ## C++ ⚙️
 
@@ -55,6 +76,18 @@ sem instalar nada.
 | [conversor-binario.cpp](../projetos-cpp/conversor-binario.cpp) | Converte decimal para binário | operador `%`, divisão inteira, `string` |
 | [fibonacci.cpp](../projetos-cpp/fibonacci.cpp) | Mostra os termos da sequência de Fibonacci | laço `for`, variáveis que avançam juntas |
 | [ordenador-de-numeros.cpp](../projetos-cpp/ordenador-de-numeros.cpp) | Ordena números com o método da bolha | vetor, laços aninhados, troca de valores |
+| [agenda-de-contatos.cpp](../projetos-cpp/agenda-de-contatos.cpp) | cadastrar, buscar e apagar | projeto maior, com menu e validação |
+| [controle-de-estoque.cpp](../projetos-cpp/controle-de-estoque.cpp) | produto, preço, quantidade e alerta | projeto maior, com menu e validação |
+| [jogo-da-velha.cpp](../projetos-cpp/jogo-da-velha.cpp) | tabuleiro 3x3 para dois jogadores | projeto maior, com menu e validação |
+| [biblioteca.cpp](../projetos-cpp/biblioteca.cpp) | cadastrar, emprestar e devolver | projeto maior, com menu e validação |
+| [estatisticas-de-notas.cpp](../projetos-cpp/estatisticas-de-notas.cpp) | média, mediana, maior e menor | projeto maior, com menu e validação |
+| [validador-de-cpf.cpp](../projetos-cpp/validador-de-cpf.cpp) | dígitos verificadores | projeto maior, com menu e validação |
+| [caixa-de-loja.cpp](../projetos-cpp/caixa-de-loja.cpp) | carrinho, desconto e troco | projeto maior, com menu e validação |
+| [conversor-de-unidades.cpp](../projetos-cpp/conversor-de-unidades.cpp) | comprimento, peso e temperatura | projeto maior, com menu e validação |
+| [simulador-de-eleicao.cpp](../projetos-cpp/simulador-de-eleicao.cpp) | votos, percentuais e vencedor | projeto maior, com menu e validação |
+| [tradutor-morse.cpp](../projetos-cpp/tradutor-morse.cpp) | texto para Morse e volta | projeto maior, com menu e validação |
+| [batalha-naval.cpp](../projetos-cpp/batalha-naval.cpp) | tabuleiro 5x5 e tiros | projeto maior, com menu e validação |
+| [gerenciador-de-tarefas.cpp](../projetos-cpp/gerenciador-de-tarefas.cpp) | prioridade e conclusão | projeto maior, com menu e validação |
 
 Para compilar e executar um projeto em C++:
 
@@ -72,11 +105,11 @@ g++ tabuada.cpp -o tabuada
 
 ## 🗺️ Ordem sugerida para as aulas
 
-Em vez de apresentar os 27 projetos de uma vez, esta é uma trilha do
+Em vez de apresentar os 60 projetos de uma vez, esta é uma trilha do
 mais simples ao mais completo **dentro de cada linguagem** — cada uma
 continua na sua pasta, sem misturar.
 
-### 📁 projetos-python — 10 projetos
+### 📁 projetos-python — 20 projetos
 
 1. [Calculadora de médias](../projetos-python/calculadora-de-medias.py) — variáveis, entrada de dados e média
 2. [Contador de vogais/palavras](../projetos-python/contador-de-vogais-e-palavras.py) — texto e repetição
@@ -88,8 +121,18 @@ continua na sua pasta, sem misturar.
 8. [Jogo da forca](../projetos-python/jogo-da-forca.py) — laços, condições e estado do jogo
 9. [Simulador de caixa eletrônico](../projetos-python/caixa-eletronico.py) — saldo, saque, depósito e regras
 10. [Organizador de tarefas](../projetos-python/organizador-de-tarefas.py) — sugestão de aluno; salva em arquivo e continua depois
+11. [Agenda de contatos](../projetos-python/agenda-de-contatos.py) — cadastrar, buscar e apagar, salvando em arquivo
+12. [Controle de gastos](../projetos-python/controle-de-gastos.py) — entradas, saídas e resumo por categoria
+13. [Jogo da velha](../projetos-python/jogo-da-velha.py) — contra o computador, que bloqueia e tenta vencer
+14. [Biblioteca de livros](../projetos-python/biblioteca-de-livros.py) — emprestar, devolver e buscar
+15. [Analisador de notas](../projetos-python/analisador-de-notas.py) — média, maior, menor e situação da turma
+16. [Validador de CPF](../projetos-python/validador-de-cpf.py) — confere os dígitos verificadores
+17. [Pomodoro](../projetos-python/pomodoro.py) — foco e pausa com contagem regressiva
+18. [Cadastro de produtos](../projetos-python/cadastro-de-produtos.py) — estoque, vendas e alerta de estoque baixo
+19. [Tradutor Morse](../projetos-python/tradutor-morse.py) — texto para Morse e Morse para texto
+20. [Simulador de eleição](../projetos-python/simulador-de-eleicao.py) — votação, apuração e gráfico em texto
 
-### 📁 projetos-javascript — 9 projetos
+### 📁 projetos-javascript — 20 projetos
 
 1. [Calculadora simples](../projetos-javascript/calculadora-simples.html) — botões e operações na página
 2. [Calculadora de IMC](../projetos-javascript/calculadora-de-imc.html) — fórmula aplicada a um caso real
@@ -100,8 +143,19 @@ continua na sua pasta, sem misturar.
 7. [Verificador de força de senha](../projetos-javascript/forca-da-senha.html) — regras e retorno visual
 8. [Lista de tarefas](../projetos-javascript/lista-de-tarefas.html) — adicionar, concluir e remover itens
 9. [Jogo da memória](../projetos-javascript/jogo-da-memoria.html) — cartas, pares e estado do jogo
+10. [Jogo da velha](../projetos-javascript/jogo-da-velha.html) — contra o computador ou 2 jogadores, com placar
+11. [Quiz interativo](../projetos-javascript/quiz-interativo.html) — perguntas com tempo e placar
+12. [Conversor de moedas](../projetos-javascript/conversor-de-moedas.html) — real, dólar e euro com cotação digitada
+13. [Lista de compras](../projetos-javascript/lista-de-compras.html) — preço, quantidade e total
+14. [Pomodoro visual](../projetos-javascript/pomodoro.html) — foco/pausa com barra de progresso
+15. [Sorteador de nomes](../projetos-javascript/sorteador-de-nomes.html) — sorteio sem repetir, com histórico
+16. [Calculadora de juros](../projetos-javascript/calculadora-de-juros.html) — simples e compostos, mês a mês
+17. [Jogo do clique rápido](../projetos-javascript/jogo-do-clique.html) — cliques em 10 segundos e recorde
+18. [Agenda de contatos](../projetos-javascript/agenda-de-contatos.html) — adicionar, buscar e apagar na página
+19. [Piano virtual](../projetos-javascript/piano-virtual.html) — teclas que tocam sons no navegador
+20. [Galeria de fotos](../projetos-javascript/galeria-de-fotos.html) — anterior/próxima e miniaturas
 
-### 📁 projetos-cpp — 8 projetos
+### 📁 projetos-cpp — 20 projetos
 
 1. [Calculadora simples](../projetos-cpp/calculadora-simples.cpp) — entrada, operação e saída
 2. [Tabuada interativa](../projetos-cpp/tabuada.cpp) — repetição com número escolhido
@@ -111,6 +165,18 @@ continua na sua pasta, sem misturar.
 6. [Conversor decimal para binário](../projetos-cpp/conversor-binario.cpp) — como o computador representa números
 7. [Ordenador de números](../projetos-cpp/ordenador-de-numeros.cpp) — vários valores em ordem
 8. [Cadastro de alunos](../projetos-cpp/cadastro-de-alunos.cpp) — juntar dados de várias pessoas
+9. [Agenda de contatos](../projetos-cpp/agenda-de-contatos.cpp) — cadastrar, buscar e apagar
+10. [Controle de estoque](../projetos-cpp/controle-de-estoque.cpp) — produto, preço, quantidade e alerta
+11. [Jogo da velha](../projetos-cpp/jogo-da-velha.cpp) — tabuleiro 3x3 para dois jogadores
+12. [Biblioteca](../projetos-cpp/biblioteca.cpp) — cadastrar, emprestar e devolver
+13. [Estatísticas de notas](../projetos-cpp/estatisticas-de-notas.cpp) — média, mediana, maior e menor
+14. [Validador de CPF](../projetos-cpp/validador-de-cpf.cpp) — dígitos verificadores
+15. [Caixa de loja](../projetos-cpp/caixa-de-loja.cpp) — carrinho, desconto e troco
+16. [Conversor de unidades](../projetos-cpp/conversor-de-unidades.cpp) — comprimento, peso e temperatura
+17. [Simulador de eleição](../projetos-cpp/simulador-de-eleicao.cpp) — votos, percentuais e vencedor
+18. [Tradutor Morse](../projetos-cpp/tradutor-morse.cpp) — texto para Morse e volta
+19. [Batalha naval](../projetos-cpp/batalha-naval.cpp) — tabuleiro 5x5 e tiros
+20. [Gerenciador de tarefas](../projetos-cpp/gerenciador-de-tarefas.cpp) — prioridade e conclusão
 
 **Projetos-ponte** (a mesma ideia em linguagens diferentes):
 calculadora (Python/JS/C++), senha (Python/JS) e tarefas (Python/JS).
