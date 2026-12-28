@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Moedas</title>
+<!--
+  Conversor de moedas
+  ===================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - ler valores digitados com Number()
+  - converter passando sempre pelo real (moeda do meio)
+  - formatar dinheiro com toFixed(2)
+  - validar os campos antes de calcular
+
+  Desafios para os alunos:
+  1. Adicionar uma quarta moeda, como a libra.
+  2. Mostrar também a conversão inversa ao mesmo tempo.
+  3. Guardar a última cotação digitada.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  input, select { font-size: 1.1em; padding: 8px; margin: 4px; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 8px; cursor: pointer; }
+  #resultado { font-size: 1.5em; font-weight: bold; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <h1>Conversor de Moedas</h1>
+  <p>Digite o valor e as cotações de hoje, depois clique em Converter.</p>
+
+  <p>
+    <input id="valor" type="number" placeholder="Valor" min="0">
+    <select id="de">
+      <option value="real">Real (R$)</option>
+      <option value="dolar">Dólar (US$)</option>
+      <option value="euro">Euro (€)</option>
+    </select>
+    para
+    <select id="para">
+      <option value="dolar">Dólar (US$)</option>
+      <option value="real">Real (R$)</option>
+      <option value="euro">Euro (€)</option>
+    </select>
+  </p>
+  <p>
+    1 dólar = R$ <input id="cotacaoDolar" type="number" step="0.01" placeholder="5.00">
+    &nbsp; 1 euro = R$ <input id="cotacaoEuro" type="number" step="0.01" placeholder="6.00">
+  </p>
+  <button onclick="converter()">Converter</button>
+  <button onclick="inverter()">⇄ Inverter</button>
+  <p id="resultado"></p>
+
+<script>
+const SIMBOLOS = { real: "R$", dolar: "US$", euro: "€" };
+
+// Conta pura da conversão: primeiro passa tudo para real,
+// depois do real para a moeda de destino.
+function calcular(valor, de, para, cotacaoDolar, cotacaoEuro) {
+  const emReais = { real: valor, dolar: valor * cotacaoDolar,
+                    euro: valor * cotacaoEuro }[de];
+  return { real: emReais, dolar: emReais / cotacaoDolar,
+           euro: emReais / cotacaoEuro }[para];
+}
+
+function converter() {
+  const valor = Number(document.getElementById("valor").value);
+  const de = document.getElementById("de").value;
+  const para = document.getElementById("para").value;
+  const cotDolar = Number(document.getElementById("cotacaoDolar").value);
+  const cotEuro = Number(document.getElementById("cotacaoEuro").value);
+  const resultado = document.getElementById("resultado");
+  if (valor <= 0 || cotDolar <= 0 || cotEuro <= 0) {
+    resultado.textContent = "Preencha o valor e as cotações com números positivos.";
+    return;
+  }
+  const convertido = calcular(valor, de, para, cotDolar, cotEuro);
+  resultado.textContent =
+    SIMBOLOS[de] + " " + valor.toFixed(2) + " = " +
+    SIMBOLOS[para] + " " + convertido.toFixed(2);
+}
+
+// Troca a moeda de origem com a de destino e já recalcula.
+function inverter() {
+  const de = document.getElementById("de");
+  const para = document.getElementById("para");
+  const temp = de.value;
+  de.value = para.value;
+  para.value = temp;
+  converter();
+}
+</script>
+</body>
+</html>

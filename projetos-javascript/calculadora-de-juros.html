@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Juros</title>
+<!--
+  Calculadora de juros
+  ====================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - diferença entre juros simples e juros compostos
+  - potência com Math.pow()
+  - montar uma tabela mês a mês com createElement
+  - formatar dinheiro com toFixed(2)
+
+  Desafios para os alunos:
+  1. Mostrar quanto seria com aportes mensais.
+  2. Comparar duas taxas lado a lado.
+  3. Calcular em quantos meses o dinheiro dobra.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  input, select { font-size: 1.1em; padding: 8px; margin: 4px; }
+  button { font-size: 1.1em; padding: 10px 18px; margin: 8px; cursor: pointer; }
+  #resultado { font-size: 1.3em; font-weight: bold; min-height: 1.5em; }
+  table { margin: 16px auto; border-collapse: collapse; }
+  th, td { border: 1px solid #999; padding: 6px 14px; }
+</style>
+</head>
+<body>
+  <h1>Calculadora de Juros</h1>
+  <p>Veja quanto um valor rende com juros simples ou compostos.</p>
+  <p>
+    Valor inicial R$ <input id="capital" type="number" step="0.01" placeholder="1000">
+    Taxa ao mês % <input id="taxa" type="number" step="0.1" placeholder="1" style="width:80px">
+    Meses <input id="meses" type="number" min="1" placeholder="12" style="width:80px">
+    <select id="tipo">
+      <option value="compostos">Juros compostos</option>
+      <option value="simples">Juros simples</option>
+    </select>
+  </p>
+  <button onclick="calcular()">Calcular</button>
+  <p id="resultado"></p>
+  <table id="tabela"></table>
+
+<script>
+// Monta a lista de saldos mês a mês.
+// Simples: o juro é sempre sobre o valor inicial.
+// Compostos: o juro de um mês rende no mês seguinte (juros sobre juros).
+function saldosMensais(capital, taxaPorCento, meses, tipo) {
+  const taxa = taxaPorCento / 100;
+  const saldos = [];
+  for (let mes = 1; mes <= meses; mes++) {
+    if (tipo === "simples") {
+      saldos.push(capital * (1 + taxa * mes));
+    } else {
+      saldos.push(capital * Math.pow(1 + taxa, mes));
+    }
+  }
+  return saldos;
+}
+
+function calcular() {
+  const capital = Number(document.getElementById("capital").value);
+  const taxa = Number(document.getElementById("taxa").value);
+  const meses = Number(document.getElementById("meses").value);
+  const tipo = document.getElementById("tipo").value;
+  const resultado = document.getElementById("resultado");
+  if (capital <= 0 || taxa < 0 || meses < 1) {
+    resultado.textContent = "Preencha valor, taxa e meses corretamente.";
+    return;
+  }
+  const saldos = saldosMensais(capital, taxa, meses, tipo);
+  const final = saldos[saldos.length - 1];
+  resultado.textContent =
+    "Em " + meses + " meses: R$ " + final.toFixed(2) +
+    " (juros de R$ " + (final - capital).toFixed(2) + ")";
+  // Monta a tabela com o saldo de cada mês.
+  const tabela = document.getElementById("tabela");
+  tabela.innerHTML = "<tr><th>Mês</th><th>Saldo</th></tr>";
+  saldos.forEach(function (saldo, i) {
+    const linha = document.createElement("tr");
+    const celMes = document.createElement("td");
+    celMes.textContent = i + 1;
+    const celSaldo = document.createElement("td");
+    celSaldo.textContent = "R$ " + saldo.toFixed(2);
+    linha.appendChild(celMes);
+    linha.appendChild(celSaldo);
+    tabela.appendChild(linha);
+  });
+}
+</script>
+</body>
+</html>

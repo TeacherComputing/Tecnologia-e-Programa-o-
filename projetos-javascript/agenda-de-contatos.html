@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Agenda de Contatos</title>
+<!--
+  Agenda de contatos
+  ==================
+  Pequeno projeto em JavaScript para aulas de programação.
+  Abra este arquivo no navegador: não precisa instalar nada.
+
+  Conceitos trabalhados:
+  - guardar contatos numa lista de objetos
+  - buscar por parte do nome com includes()
+  - apagar um contato com splice()
+  - redesenhar a lista filtrada na página
+
+  Desafios para os alunos:
+  1. Ordenar os contatos em ordem alfabética.
+  2. Permitir editar um contato já cadastrado.
+  3. Avisar se já existe um contato com o mesmo nome.
+-->
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+  input { font-size: 1.1em; padding: 8px; margin: 4px; }
+  button { font-size: 1em; padding: 8px 14px; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { font-size: 1.15em; margin: 8px 0; }
+  #quantidade { color: #555; }
+</style>
+</head>
+<body>
+  <h1>Agenda de Contatos</h1>
+  <p>Cadastre contatos e busque pelo nome.</p>
+  <p>
+    <input id="nome" placeholder="Nome">
+    <input id="telefone" placeholder="Telefone">
+    <input id="email" placeholder="E-mail">
+    <button onclick="adicionar()">Adicionar</button>
+  </p>
+  <p>
+    🔎 <input id="busca" placeholder="Buscar pelo nome..."
+              oninput="desenhar()">
+  </p>
+  <p id="quantidade"></p>
+  <ul id="lista"></ul>
+
+<script>
+// Cada contato é um objeto com nome, telefone e e-mail.
+let contatos = [
+  { nome: "Ana Souza", telefone: "85 99999-0001", email: "ana@exemplo.com" },
+  { nome: "Bruno Lima", telefone: "85 99999-0002", email: "bruno@exemplo.com" }
+];
+
+// Devolve só os contatos cujo nome contém o texto buscado
+// (sem diferenciar maiúsculas de minúsculas).
+function filtrar(lista, texto) {
+  const busca = texto.trim().toLowerCase();
+  return lista.filter(function (contato) {
+    return contato.nome.toLowerCase().includes(busca);
+  });
+}
+
+function adicionar() {
+  const nome = document.getElementById("nome").value.trim();
+  const telefone = document.getElementById("telefone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  if (nome === "") return;
+  contatos.push({ nome: nome, telefone: telefone, email: email });
+  document.getElementById("nome").value = "";
+  document.getElementById("telefone").value = "";
+  document.getElementById("email").value = "";
+  desenhar();
+}
+
+function remover(nome) {
+  contatos = contatos.filter(function (contato) {
+    return contato.nome !== nome;
+  });
+  desenhar();
+}
+
+function desenhar() {
+  const busca = document.getElementById("busca").value;
+  const visiveis = filtrar(contatos, busca);
+  const ul = document.getElementById("lista");
+  ul.innerHTML = "";
+  visiveis.forEach(function (contato) {
+    const li = document.createElement("li");
+    const texto = document.createElement("span");
+    texto.textContent = "👤 " + contato.nome +
+      " — 📱 " + contato.telefone +
+      " — ✉️ " + contato.email + " ";
+    const botao = document.createElement("button");
+    botao.textContent = "🗑 Apagar";
+    botao.onclick = function () { remover(contato.nome); };
+    li.appendChild(texto);
+    li.appendChild(botao);
+    ul.appendChild(li);
+  });
+  document.getElementById("quantidade").textContent =
+    visiveis.length + " de " + contatos.length + " contatos";
+}
+
+desenhar();
+</script>
+</body>
+</html>
