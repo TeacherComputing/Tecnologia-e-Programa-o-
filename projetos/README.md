@@ -69,3 +69,48 @@ g++ tabuada.cpp -o tabuada
 2. Leia o código com a turma, trecho por trecho.
 3. Peça para os alunos resolverem um dos desafios no final de cada arquivo.
 4. Compare as soluções: quase sempre há mais de um jeito certo.
+
+## 🗺️ Ordem sugerida para as aulas
+
+Em vez de apresentar os 27 projetos de uma vez, esta é uma trilha do
+mais simples ao mais completo **dentro de cada linguagem** — cada uma
+continua na sua pasta, sem misturar.
+
+### 📁 projetos-python — 10 projetos
+
+1. [Calculadora de médias](../projetos-python/calculadora-de-medias.py) — variáveis, entrada de dados e média
+2. [Contador de vogais/palavras](../projetos-python/contador-de-vogais-e-palavras.py) — texto e repetição
+3. [Conversor de temperatura](../projetos-python/conversor-de-temperaturas.py) — fórmula e conversão
+4. [Conversor de moedas](../projetos-python/conversor-de-moedas.py) — sugestão de aluno nos comentários
+5. [Sorteador de alunos](../projetos-python/sorteador-de-alunos.py) — listas e sorteio, útil na própria sala
+6. [Quiz de computação](../projetos-python/quiz-de-informatica.py) — perguntas, respostas e pontuação
+7. [Gerador de senha segura](../projetos-python/gerador-de-senhas.py) — aleatoriedade com propósito
+8. [Jogo da forca](../projetos-python/jogo-da-forca.py) — laços, condições e estado do jogo
+9. [Simulador de caixa eletrônico](../projetos-python/caixa-eletronico.py) — saldo, saque, depósito e regras
+10. [Organizador de tarefas](../projetos-python/organizador-de-tarefas.py) — sugestão de aluno; salva em arquivo e continua depois
+
+### 📁 projetos-javascript — 9 projetos
+
+1. [Calculadora simples](../projetos-javascript/calculadora-simples.html) — botões e operações na página
+2. [Calculadora de IMC](../projetos-javascript/calculadora-de-imc.html) — fórmula aplicada a um caso real
+3. [Relógio digital](../projetos-javascript/relogio-digital.html) — tempo atualizando na tela
+4. [Cronômetro](../projetos-javascript/cronometro.html) — iniciar, pausar e zerar
+5. [Pedra, papel e tesoura](../projetos-javascript/pedra-papel-tesoura.html) — escolha do computador e placar
+6. [Gerador de senhas](../projetos-javascript/gerador-de-senhas.html) — aleatoriedade no navegador
+7. [Verificador de força de senha](../projetos-javascript/forca-da-senha.html) — regras e retorno visual
+8. [Lista de tarefas](../projetos-javascript/lista-de-tarefas.html) — adicionar, concluir e remover itens
+9. [Jogo da memória](../projetos-javascript/jogo-da-memoria.html) — cartas, pares e estado do jogo
+
+### 📁 projetos-cpp — 8 projetos
+
+1. [Calculadora simples](../projetos-cpp/calculadora-simples.cpp) — entrada, operação e saída
+2. [Tabuada interativa](../projetos-cpp/tabuada.cpp) — repetição com número escolhido
+3. [Jogo de adivinhar o número](../projetos-cpp/jogo-da-adivinhacao.cpp) — tentativa, dica e limite
+4. [Verificador de número primo](../projetos-cpp/verificador-de-numero-primo.cpp) — divisão e condição
+5. [Sequência de Fibonacci](../projetos-cpp/fibonacci.cpp) — padrão que cresce passo a passo
+6. [Conversor decimal para binário](../projetos-cpp/conversor-binario.cpp) — como o computador representa números
+7. [Ordenador de números](../projetos-cpp/ordenador-de-numeros.cpp) — vários valores em ordem
+8. [Cadastro de alunos](../projetos-cpp/cadastro-de-alunos.cpp) — juntar dados de várias pessoas
+
+**Projetos-ponte** (a mesma ideia em linguagens diferentes):
+calculadora (Python/JS/C++), senha (Python/JS) e tarefas (Python/JS).
